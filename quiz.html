@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Arena - Computer Basics Learning Hub</title>
+  <meta name="description" content="Test your computer basics, Excel formulas, Python algorithms, and internet safety skills to earn certificates.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+  <!-- Global Header -->
+  <header id="global-header"></header>
+
+  <!-- Quiz Interface Container -->
+  <main class="quiz-container">
+    <div class="quiz-card" id="quiz-workspace">
+      
+      <!-- Quiz Loading Stage -->
+      <div id="quiz-loading-stage" class="text-center" style="padding: var(--space-xl) 0;">
+        <svg viewBox="0 0 24 24" width="48" height="48" fill="var(--primary)" style="animation: spin 1s linear infinite;"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.49 8.49l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.49-8.49l2.83-2.83"/></svg>
+        <h3 class="mt-3">Loading Quiz Arena...</h3>
+        <style>@keyframes spin { 100% { transform: rotate(360deg); } }</style>
+      </div>
+
+      <!-- Question Solver Stage (Hidden initially) -->
+      <div id="quiz-question-stage" style="display:none;">
+        <div class="quiz-header">
+          <h2 class="quiz-title" id="quiz-course-title">Course Quiz</h2>
+          <span class="quiz-question-number" id="question-progress-lbl">Question 1 of 5</span>
+        </div>
+        
+        <!-- Step progress bar -->
+        <div class="progress-track" style="margin-bottom: var(--space-lg); height: 4px;">
+          <div class="progress-bar" id="question-progress-bar" style="width: 20%;"></div>
+        </div>
+
+        <h3 class="quiz-question-text" id="question-text">Loading Question Text?</h3>
+
+        <!-- MCQ Options List -->
+        <div class="quiz-options-list" id="question-options-container">
+          <!-- Rendered via JS -->
+        </div>
+
+        <button class="btn btn-primary" id="submit-answer-btn" style="width: 100%;" disabled>Submit Answer</button>
+      </div>
+
+      <!-- Quiz Results Splash Stage (Hidden initially) -->
+      <div id="quiz-results-stage" style="display:none;">
+        <div class="quiz-results-box">
+          <div class="results-score-circle">
+            <span class="score-num" id="results-score-text">80%</span>
+            <span class="score-lbl">FINAL SCORE</span>
+          </div>
+
+          <h2 class="results-status-title" id="results-status-title">You Passed!</h2>
+          <p id="results-status-desc" style="color:var(--text-secondary); max-width: 500px; margin: 0 auto var(--space-lg) auto;">
+            Congratulations! You have successfully completed this course and earned your certification.
+          </p>
+
+          <!-- Completion badge display -->
+          <div class="results-badge-wrapper" id="results-badge-container">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="40" fill="#b45309" opacity="0.1"/>
+              <!-- Star badge visual -->
+              <polygon points="50,15 62,38 88,38 67,54 75,80 50,65 25,80 33,54 12,38 38,38" fill="#d97706"/>
+              <circle cx="50" cy="50" r="20" fill="#ffffff"/>
+              <text x="50" y="55" font-family="Outfit" font-size="12" font-weight="bold" fill="#d97706" text-anchor="middle">PASS</text>
+            </svg>
+          </div>
+
+          <div class="results-actions" id="results-actions-bar">
+            <!-- Rendered via JS based on score -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/quiz.js"></script>
+</body>
+</html>

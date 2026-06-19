@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Computer Basics Learning Hub</title>
+  <meta name="description" content="Learn about our mission to provide free computer skills education to school students and underprivileged children.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <style>
+    .about-hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: var(--space-xxl) 0;
+      text-align: center;
+    }
+    .about-hero h1 {
+      color: #ffffff;
+      font-size: 2.8rem;
+      margin-bottom: var(--space-md);
+    }
+    .about-hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+    .mission-box {
+      border-left: 4px solid var(--primary);
+      padding-left: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .timeline-container {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: var(--space-lg) 0;
+    }
+    .timeline-container::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      background-color: var(--border-color);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -2px;
+    }
+    .timeline-item {
+      padding: 10px 40px;
+      position: relative;
+      background-color: inherit;
+      width: 50%;
+    }
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      right: -8px;
+      background-color: var(--bg-primary);
+      border: 4px solid var(--primary);
+      top: 15px;
+      border-radius: var(--radius-circle);
+      z-index: 1;
+    }
+    .timeline-left {
+      left: 0;
+      text-align: right;
+    }
+    .timeline-right {
+      left: 50%;
+    }
+    .timeline-right::after {
+      left: -8px;
+    }
+    .timeline-content {
+      padding: var(--space-md);
+      background-color: var(--bg-card);
+      position: relative;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+    }
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .timeline-container::after {
+        left: 31px;
+      }
+      .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+      }
+      .timeline-item::after {
+        left: 23px;
+      }
+      .timeline-left {
+        left: 0;
+        text-align: left;
+      }
+      .timeline-right {
+        left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Global Header -->
+  <header id="global-header"></header>
+
+  <!-- About Hero -->
+  <section class="about-hero">
+    <div class="container">
+      <h1>Our Mission</h1>
+      <p>"Providing free, accessible, and high-quality computer education to beginners, school students, and underprivileged children worldwide."</p>
+    </div>
+  </section>
+
+  <!-- Overview Details -->
+  <section class="section">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <h2>Why Computer Literacy Matters</h2>
+          <div class="mission-box">
+            <p><strong>Digital literacy is no longer a luxury; it is a necessity.</strong> In today's digital-first society, lacking computer skills severely restricts access to job opportunities, academic resources, and everyday services.</p>
+          </div>
+          <p>We created the <strong>Computer Basics Learning Hub</strong> to bridge this gap. Our project is built to support people who don't have access to high-priced computer courses or high-speed hardware: beginners, kids in schools, and youths from underserved backgrounds.</p>
+          <p class="mt-3">Every course is designed with short, text-focused lessons that load fast on slow networks, dynamic checkpoints to test retention, and downloadable summaries that can be reviewed off-line.</p>
+        </div>
+        <div>
+          <img src="assets/images/about-illustration.svg" alt="Education Illustration" style="max-height: 400px; margin: 0 auto; display: block;" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%232563eb%22 opacity=%220.1%22/><path d=%22M30 40h40v30H30zm5-5h30v5H35z%22 fill=%22%232563eb%22/></svg>'">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Milestones Timeline -->
+  <section class="section" style="background-color: var(--bg-secondary);">
+    <div class="container">
+      <h2 class="text-center" style="margin-bottom: var(--space-xl);">Our Journey So Far</h2>
+      
+      <div class="timeline-container">
+        <!-- Milestone 1 -->
+        <div class="timeline-item timeline-left">
+          <div class="timeline-content">
+            <h3 style="color:var(--primary)">January 2025</h3>
+            <h4>Founding Idea</h4>
+            <p>Started the project as a small workshop initiative offering free offline training sessions to children in underprivileged communities in Delhi.</p>
+          </div>
+        </div>
+        
+        <!-- Milestone 2 -->
+        <div class="timeline-item timeline-right">
+          <div class="timeline-content">
+            <h3 style="color:var(--primary)">August 2025</h3>
+            <h4>Web Prototype Launch</h4>
+            <p>Launched a basic online portal offering 3 initial learning tracks (Fundamentals, Word, and Excel) to reach children during after-school study groups.</p>
+          </div>
+        </div>
+
+        <!-- Milestone 3 -->
+        <div class="timeline-item timeline-left">
+          <div class="timeline-content">
+            <h3 style="color:var(--primary)">March 2026</h3>
+            <h4>Interactive Testing & Certificates</h4>
+            <p>Added the customized client-side progress dashboard and certificate generation system, letting students verify their study milestones.</p>
+          </div>
+        </div>
+
+        <!-- Milestone 4 -->
+        <div class="timeline-item timeline-right">
+          <div class="timeline-content">
+            <h3 style="color:var(--primary)">June 2026</h3>
+            <h4>8 Core Tracks Configured</h4>
+            <p>Expanded database to host 8 core skills tracks including cybersecurity basics and python coding fundamentals to expand modern job readiness.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Global Footer -->
+  <footer id="global-footer"></footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

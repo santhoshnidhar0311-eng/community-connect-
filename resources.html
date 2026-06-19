@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resources Hub - Computer Basics Learning Hub</title>
+  <meta name="description" content="Download free computer science worksheets, quick references, Excel formulas charts, and Python sheets in PDF formats.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <style>
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-lg);
+    }
+    .resource-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .resource-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-sm);
+    }
+    .resource-meta {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      background-color: var(--primary-light);
+      color: var(--primary);
+    }
+    .resource-size {
+      font-size: 0.8rem;
+      color: var(--text-tertiary);
+    }
+    .resource-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: var(--space-sm);
+    }
+    .resource-desc {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      flex-grow: 1;
+      margin-bottom: var(--space-md);
+    }
+    .useful-links-section {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      margin-top: var(--space-xl);
+    }
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+    }
+    .link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .link-card svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--primary);
+      flex-shrink: 0;
+    }
+    @media (max-width: 768px) {
+      .resources-grid {
+        grid-template-columns: 1fr;
+      }
+      .links-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Global Header -->
+  <header id="global-header"></header>
+
+  <main class="section">
+    <div class="container">
+      <h1 class="text-center">Downloadable Study Resources</h1>
+      <p class="text-center" style="max-width: 600px; margin: 0 auto var(--space-xl) auto; color: var(--text-secondary);">
+        Review materials at home without an internet connection. Download these print-ready PDF guides, cheat sheets, and summaries.
+      </p>
+
+      <!-- Resources List (Rendered dynamically) -->
+      <div id="resources-list-container" class="resources-grid">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Useful External Links -->
+      <div class="useful-links-section">
+        <h2>Useful External Practice Tools</h2>
+        <p style="color: var(--text-secondary);">Practice typing or coding on these helpful online playgrounds.</p>
+        <div class="links-grid">
+          <a href="https://www.typingclub.com/" target="_blank" class="link-card">
+            <svg viewBox="0 0 24 24"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+            <div>
+              <strong style="display:block;color:var(--text-primary);">TypingClub</strong>
+              <span style="font-size:0.8rem;color:var(--text-secondary);">Learn keyboard touch typing</span>
+            </div>
+          </a>
+          <a href="https://replit.com/~" target="_blank" class="link-card">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            <div>
+              <strong style="display:block;color:var(--text-primary);">Replit</strong>
+              <span style="font-size:0.8rem;color:var(--text-secondary);">Write & run code in browser</span>
+            </div>
+          </a>
+          <a href="https://bebras.org/" target="_blank" class="link-card">
+            <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5.89 12.5L12 15.83l6.11-3.33L12 9.17 5.89 12.5z"/></svg>
+            <div>
+              <strong style="display:block;color:var(--text-primary);">Bebras Computing</strong>
+              <span style="font-size:0.8rem;color:var(--text-secondary);">Solve fun logic riddles</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer id="global-footer"></footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      renderResources();
+    });
+
+    function renderResources() {
+      const container = document.getElementById('resources-list-container');
+      if (!container || !window.DOWNLOADS_DATA) return;
+
+      container.innerHTML = window.DOWNLOADS_DATA.map(res => `
+        <div class="card resource-card">
+          <div class="resource-header">
+            <span class="resource-meta">${res.format}</span>
+            <span class="resource-size">${res.size}</span>
+          </div>
+          <h3 class="resource-title">${res.title}</h3>
+          <p class="resource-desc">${res.description}</p>
+          <button onclick="handleDownload('${res.title}')" class="btn btn-outline" style="width:fit-content;margin-top:auto;">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align:middle;margin-right:4px;"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+            Download Guide
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function handleDownload(title) {
+      window.showToast(`Downloading: ${title}...`, 'success');
+      
+      // Simulate file download by creating a fake text file download in browser
+      setTimeout(() => {
+        const textContent = `--- Computer Basics Learning Hub Study Resource ---\n\nTitle: ${title}\nCategory: Free Educational Material\nWebsite: Computer Basics Learning Hub\n\n[This is a mock study guide download containing key highlights. Complete the courses online to test your skills and earn certificates!]`;
+        const blob = new Blob([textContent], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${title.toLowerCase().replace(/ /g, '_')}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 500);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificate of Completion - Computer Basics Learning Hub</title>
+  <meta name="description" content="View and print your official course completion certificate.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <!-- Cursive handwriting style for the instructor signature -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap">
+</head>
+<body class="certificate-page-body">
+
+  <div class="certificate-frame-container">
+    
+    <!-- Certificate Paper Frame -->
+    <div class="certificate-paper" id="certificate-content-area" style="display:none;">
+      
+      <!-- Top Crest Gold Medal -->
+      <div class="cert-top-crest">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z" fill="none"/>
+          <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 15l-3-3 1.41-1.41L10 13.17l7.59-7.59L19 7l-9 9z"/>
+        </svg>
+      </div>
+
+      <h1 class="cert-main-title">Certificate of Completion</h1>
+      <div class="cert-subtitle">Computer Basics Learning Hub</div>
+
+      <p class="cert-presented-to">This is proudly presented to</p>
+      <div class="cert-student-name" id="cert-student-name">Student Name</div>
+
+      <p class="cert-desc-text">
+        for successfully completing the educational curriculum requirements, exercises, and passing assessments for the skill track:
+        <br>
+        <strong class="cert-course-name" id="cert-course-name">Course Title Here</strong>
+      </p>
+
+      <!-- Signature & Seal footer -->
+      <div class="cert-footer-row">
+        <div class="cert-signature-block">
+          <div class="cert-sig-image" style="font-family:'Dancing Script', cursive;">Antigravity</div>
+          <div class="cert-sig-line"></div>
+          <span class="cert-sig-title">Lead Instructor, Antigravity AI</span>
+        </div>
+
+        <div class="cert-signature-block">
+          <div class="cert-sig-image" style="font-family:'Dancing Script', cursive;">Learning Hub</div>
+          <div class="cert-sig-line"></div>
+          <span class="cert-sig-title">Head of Education Programs</span>
+        </div>
+      </div>
+
+      <!-- Watermark Seal on side -->
+      <div class="cert-seal">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" stroke="#b45309" stroke-width="2" stroke-dasharray="3 3" fill="none"/>
+          <polygon points="50,15 62,38 88,38 67,54 75,80 50,65 25,80 33,54 12,38 38,38" fill="none" stroke="#b45309" stroke-width="1.5"/>
+        </svg>
+      </div>
+
+      <!-- Verification details -->
+      <div class="cert-verification-id" id="cert-verification-id">Verification ID: CERT-N/A</div>
+
+    </div>
+
+    <!-- Actions Control Bar -->
+    <div class="cert-actions-bar" id="cert-controls">
+      <button onclick="window.print()" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align:middle;margin-right:4px;"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+        Print / Save PDF
+      </button>
+      <a href="dashboard.html" class="btn btn-outline">Back to Dashboard</a>
+    </div>
+
+    <!-- Locking Alert Screen (Hidden initially) -->
+    <div class="card" id="cert-lock-screen" style="max-width:500px; margin: 40px auto; display:none; padding:var(--space-xl); text-align:center;">
+      <svg viewBox="0 0 24 24" width="60" height="60" fill="var(--error)" style="margin-bottom:var(--space-md);"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      <h2>Certificate Locked!</h2>
+      <p style="color:var(--text-secondary); margin: var(--space-sm) 0 var(--space-lg) 0;">
+        You have not completed this course syllabus or passed the assessment quiz with an 80% passing grade.
+      </p>
+      <div style="display:flex; justify-content:center; gap:10px;">
+        <a href="courses.html" class="btn btn-primary">Browse Courses</a>
+        <a href="dashboard.html" class="btn btn-outline">Go to Dashboard</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // 1. Guard check
+      if (!window.Auth.isLoggedIn()) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // 2. Read parameters
+      const params = new URLSearchParams(window.location.search);
+      const courseId = params.get('course');
+
+      const user = window.Auth.getCurrentUser();
+      const progress = window.Auth.getUserProgress();
+      const courseProg = progress[courseId];
+      
+      const course = window.COURSES_DATA.find(c => c.id === courseId);
+
+      // Check validation
+      if (courseProg && courseProg.completed && course) {
+        // Render Certificate
+        document.getElementById('cert-student-name').innerText = user.username;
+        document.getElementById('cert-course-name').innerText = course.title;
+        document.getElementById('cert-verification-id').innerText = `Verification ID: ${courseProg.certificateId} | Date Unlocked: ${courseProg.completionDate}`;
+        
+        document.getElementById('certificate-content-area').style.display = 'block';
+      } else {
+        // Show lock warning
+        document.getElementById('cert-lock-screen').style.display = 'block';
+        document.getElementById('cert-controls').style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

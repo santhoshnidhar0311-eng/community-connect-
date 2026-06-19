@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - Computer Basics Learning Hub</title>
+  <meta name="description" content="View your enrolled courses, check your lessons progress, and access your generated certificates.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+  <!-- Global Header -->
+  <header id="global-header"></header>
+
+  <main class="container section">
+    <div class="dashboard-layout">
+      <!-- Profile Column -->
+      <aside class="dashboard-sidebar-profile">
+        <div class="profile-avatar-large" id="profile-avatar">U</div>
+        <h2 class="profile-name" id="profile-name">Student Name</h2>
+        <p class="profile-email" id="profile-email">student@example.com</p>
+        
+        <div class="profile-meta-info">
+          <div class="profile-meta-item">
+            <span>Joined:</span>
+            <strong id="profile-joined-date">N/A</strong>
+          </div>
+          <div class="profile-meta-item" style="margin-top: 6px;">
+            <span>Level:</span>
+            <strong style="color:var(--primary)" id="profile-level-badge">Digital Explorer</strong>
+          </div>
+        </div>
+
+        <button class="btn btn-danger" id="sidebar-logout-btn" style="width: 100%; margin-top: var(--space-lg);">Logout</button>
+      </aside>
+
+      <!-- Analytics and Lists Column -->
+      <section class="dashboard-main">
+        <!-- Overview Stats Row -->
+        <div class="dashboard-stats-row">
+          <div class="dashboard-stat-card">
+            <div class="db-stat-icon-box">
+              <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+            </div>
+            <div class="db-stat-details">
+              <span class="db-stat-num" id="stat-enrolled-count">0</span>
+              <span class="db-stat-lbl">ENROLLED TRACKS</span>
+            </div>
+          </div>
+          <div class="dashboard-stat-card">
+            <div class="db-stat-icon-box" style="background-color:var(--success-light);color:var(--success);">
+              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            </div>
+            <div class="db-stat-details">
+              <span class="db-stat-num" id="stat-completed-count">0</span>
+              <span class="db-stat-lbl">COMPLETED TRACKS</span>
+            </div>
+          </div>
+          <div class="dashboard-stat-card">
+            <div class="db-stat-icon-box" style="background-color:var(--warning-light);color:var(--warning);">
+              <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 15l-3-3 1.41-1.41L10 13.17l7.59-7.59L19 7l-9 9z"/></svg>
+            </div>
+            <div class="db-stat-details">
+              <span class="db-stat-num" id="stat-certificates-count">0</span>
+              <span class="db-stat-lbl">CERTIFICATES EARNED</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- In-Progress Courses -->
+        <div>
+          <h2 class="dashboard-section-title">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            In-Progress Courses
+          </h2>
+          <div class="intro-grid" id="dashboard-enrolled-grid" style="grid-template-columns: repeat(2, 1fr); margin-top: var(--space-sm);">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- Earned Certificates -->
+        <div>
+          <h2 class="dashboard-section-title">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 15l-3-3 1.41-1.41L10 13.17l7.59-7.59L19 7l-9 9z"/></svg>
+            Unlocked Certificates
+          </h2>
+          <div class="certificates-grid" id="dashboard-certificates-grid" style="margin-top: var(--space-sm);">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer id="global-footer"></footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

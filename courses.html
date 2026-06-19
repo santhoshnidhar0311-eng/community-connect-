@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses Catalog - Computer Basics Learning Hub</title>
+  <meta name="description" content="Explore our free computer course catalogs: Computer Fundamentals, Windows, MS Office tools, Cyber Safety, and Python.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <style>
+    .courses-header {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--bg-primary) 100%);
+      padding: var(--space-xl) 0;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .search-filter-bar {
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      align-items: center;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .search-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 0.85rem 1rem 0.85rem 3rem;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-color);
+      font-size: 1rem;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-fast);
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+    .search-icon {
+      position: absolute;
+      left: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      fill: var(--text-tertiary);
+    }
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+    .filter-btn {
+      padding: 0.5rem 1.2rem;
+      font-size: 0.9rem;
+      border-radius: var(--radius-xl);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-weight: 500;
+      transition: all var(--transition-fast);
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .courses-catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: var(--space-xxl) 0;
+      color: var(--text-secondary);
+    }
+    @media (max-width: 992px) {
+      .courses-catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 576px) {
+      .courses-catalog-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Global Header -->
+  <header id="global-header"></header>
+
+  <!-- Title & Search Header -->
+  <section class="courses-header">
+    <div class="container">
+      <h1>All Free Courses</h1>
+      <p style="color: var(--text-secondary);">Search and filter through our study tracks. Log in to save your learning progress.</p>
+      
+      <div class="search-filter-bar">
+        <!-- Search bar -->
+        <div class="search-wrapper">
+          <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          <input type="text" id="course-search" class="search-input" placeholder="Search courses (e.g. Word, Python)...">
+        </div>
+        
+        <!-- Filter chips -->
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">All Modules</button>
+          <button class="filter-btn" data-filter="fundamentals">Fundamentals</button>
+          <button class="filter-btn" data-filter="office">Office Tools</button>
+          <button class="filter-btn" data-filter="programming">Programming</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses Grid Section -->
+  <main class="section">
+    <div class="container">
+      <div id="courses-grid" class="courses-catalog-grid">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer id="global-footer"></footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/courses.js"></script>
+</body>
+</html>

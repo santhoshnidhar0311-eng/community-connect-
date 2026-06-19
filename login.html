@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login & Register - Computer Basics Learning Hub</title>
+  <meta name="description" content="Access your personalized student dashboard, track your progress, and earn completion certificates.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <style>
+    .auth-page-container {
+      min-height: calc(100vh - 250px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xl) 0;
+      background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+    }
+    .auth-box {
+      width: 100%;
+      max-width: 450px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+    .auth-tabs {
+      display: flex;
+      border-bottom: 2px solid var(--border-color);
+      margin-bottom: var(--space-lg);
+    }
+    .auth-tab-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      padding: var(--space-sm) 0;
+      font-family: var(--font-primary);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      position: relative;
+      transition: color var(--transition-fast);
+    }
+    .auth-tab-btn:hover {
+      color: var(--primary);
+    }
+    .auth-tab-btn.active {
+      color: var(--primary);
+    }
+    .auth-tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--primary);
+    }
+    .auth-form {
+      display: none;
+    }
+    .auth-form.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .auth-title {
+      font-size: 1.5rem;
+      margin-bottom: var(--space-xs);
+    }
+    .auth-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-lg);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Global Header -->
+  <header id="global-header"></header>
+
+  <!-- Login/Register Section -->
+  <main class="auth-page-container">
+    <div class="container flex-center">
+      <div class="auth-box">
+        <div class="auth-tabs">
+          <button class="auth-tab-btn active" onclick="switchTab('login')">Sign In</button>
+          <button class="auth-tab-btn" onclick="switchTab('signup')">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="login-form-container" class="auth-form active">
+          <h2 class="auth-title">Welcome Back</h2>
+          <p class="auth-subtitle">Log in to resume your learning journey</p>
+          <form id="login-form">
+            <div class="form-group">
+              <label for="login-email" class="form-label">Email Address</label>
+              <div class="form-input-icon-wrapper">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                <input type="email" id="login-email" class="form-input" placeholder="student@example.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="login-password" class="form-label">Password</label>
+              <div class="form-input-icon-wrapper">
+                <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+                <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: var(--space-md);">Sign In</button>
+          </form>
+        </div>
+
+        <!-- Signup Form -->
+        <div id="signup-form-container" class="auth-form">
+          <h2 class="auth-title">Create Account</h2>
+          <p class="auth-subtitle">Join us to learn computer skills for free</p>
+          <form id="signup-form">
+            <div class="form-group">
+              <label for="signup-name" class="form-label">Full Name</label>
+              <div class="form-input-icon-wrapper">
+                <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                <input type="text" id="signup-name" class="form-input" placeholder="Your Name" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="signup-email" class="form-label">Email Address</label>
+              <div class="form-input-icon-wrapper">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                <input type="email" id="signup-email" class="form-input" placeholder="student@example.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="signup-password" class="form-label">Password</label>
+              <div class="form-input-icon-wrapper">
+                <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+                <input type="password" id="signup-password" class="form-input" placeholder="••••••••" required minlength="6">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: var(--space-md);">Register Now</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer id="global-footer"></footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Guard: Redirect to dashboard if already logged in
+    if (window.Auth.isLoggedIn()) {
+      window.location.href = 'dashboard.html';
+    }
+
+    function switchTab(tab) {
+      const tabs = document.querySelectorAll('.auth-tab-btn');
+      const forms = document.querySelectorAll('.auth-form');
+
+      tabs.forEach(t => t.classList.remove('active'));
+      forms.forEach(f => f.classList.remove('active'));
+
+      if (tab === 'login') {
+        tabs[0].classList.add('active');
+        document.getElementById('login-form-container').classList.add('active');
+      } else {
+        tabs[1].classList.add('active');
+        document.getElementById('signup-form-container').classList.add('active');
+      }
+    }
+
+    // Submit handlers
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+
+      const res = window.Auth.login(email, password);
+      if (res.success) {
+        window.showToast("Successfully signed in!", "success");
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 1000);
+      } else {
+        window.showToast(res.message, "error");
+      }
+    });
+
+    document.getElementById('signup-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-email').value.trim();
+      const password = document.getElementById('signup-password').value;
+
+      const res = window.Auth.signup(name, email, password);
+      if (res.success) {
+        window.showToast("Account created successfully!", "success");
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 1000);
+      } else {
+        window.showToast(res.message, "error");
+      }
+    });
+  </script>
+</body>
+</html>

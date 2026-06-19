@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Computer Basics Learning Hub</title>
+  <meta name="description" content="Get in touch with us. Send your queries, feedback, or support requests for free computer learning.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <style>
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      margin-top: var(--space-lg);
+    }
+    .info-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .contact-item {
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+    .contact-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background-color: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-icon-box svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+    .contact-details h3 {
+      font-size: 1.1rem;
+      margin-bottom: 2px;
+    }
+    .contact-details p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+    .map-box {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-top: var(--space-md);
+      height: 200px;
+      position: relative;
+    }
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Global Header -->
+  <header id="global-header"></header>
+
+  <main class="section">
+    <div class="container">
+      <h1 class="text-center">Get in Touch</h1>
+      <p class="text-center" style="max-width: 600px; margin: 0 auto var(--space-xl) auto; color: var(--text-secondary);">
+        Have questions about our free programs? Want to partner with us or sponsor a local community? Send us a message below!
+      </p>
+
+      <div class="contact-grid">
+        <!-- Contact Form Card -->
+        <div class="card">
+          <h2 style="margin-bottom: var(--space-md);">Send a Message</h2>
+          <form id="contact-form">
+            <div class="form-group">
+              <label for="contact-name" class="form-label">Your Name</label>
+              <input type="text" id="contact-name" class="form-input" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+              <label for="contact-email" class="form-label">Email Address</label>
+              <input type="email" id="contact-email" class="form-input" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+              <label for="contact-subject" class="form-label">Subject</label>
+              <input type="text" id="contact-subject" class="form-input" placeholder="How can we help you?" required>
+            </div>
+            <div class="form-group">
+              <label for="contact-message" class="form-label">Message</label>
+              <textarea id="contact-message" class="form-input" rows="5" placeholder="Write your message here..." style="resize:vertical;" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+          </form>
+        </div>
+
+        <!-- Contact Info Details -->
+        <div class="info-card">
+          <h2>Contact Information</h2>
+          <p style="color: var(--text-secondary); margin-bottom: var(--space-xs);">
+            You can reach our main office directly during working hours: Monday to Friday, 9:00 AM to 5:00 PM.
+          </p>
+
+          <div class="contact-item">
+            <div class="contact-icon-box">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+            </div>
+            <div class="contact-details">
+              <h3>Office Address</h3>
+              <p>Aruppukottai, Virudhunagar</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon-box">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+            <div class="contact-details">
+              <h3>Email Support</h3>
+              <p>santhoshnidhar0311@gmail.com</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon-box">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.15 15.15 0 0 0 6.5 6.5l2.2-2.2c.27-.27.67-.36 1.01-.24a11.36 11.36 0 0 0 3.58.57c.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.58.11.34.02.74-.24 1.01l-2.2 2.2z"/></svg>
+            </div>
+            <div class="contact-details">
+              <h3>Call Us</h3>
+              <p>+91 8122795505</p>
+            </div>
+          </div>
+
+          <!-- Stylized Local Area Mock Map SVG -->
+          <div class="map-box">
+            <svg width="100%" height="100%" viewBox="0 0 400 200" preserveAspectRatio="none" style="background:#f1f5f9;display:block;">
+              <!-- Grid gridlines -->
+              <line x1="50" y1="0" x2="50" y2="200" stroke="#cbd5e1" stroke-width="1"/>
+              <line x1="150" y1="0" x2="150" y2="200" stroke="#cbd5e1" stroke-width="1"/>
+              <line x1="250" y1="0" x2="250" y2="200" stroke="#cbd5e1" stroke-width="1"/>
+              <line x1="350" y1="0" x2="350" y2="200" stroke="#cbd5e1" stroke-width="1"/>
+              <line x1="0" y1="50" x2="400" y2="50" stroke="#cbd5e1" stroke-width="1"/>
+              <line x1="0" y1="100" x2="400" y2="100" stroke="#cbd5e1" stroke-width="1"/>
+              <line x1="0" y1="150" x2="400" y2="150" stroke="#cbd5e1" stroke-width="1"/>
+              
+              <!-- Roads -->
+              <rect x="180" y="0" width="40" height="200" fill="#e2e8f0"/>
+              <rect x="0" y="80" width="400" height="30" fill="#e2e8f0"/>
+              
+              <!-- Office Location Pin -->
+              <g transform="translate(200,95)">
+                <circle cx="0" cy="0" r="12" fill="#2563eb" opacity="0.3"/>
+                <path d="M0 -15 C-5 -15 -8 -10 -8 -5 C-8 2 0 10 0 10 C0 10 8 2 8 -5 C8 -10 5 -15 0 -15 Z" fill="#ef4444"/>
+                <circle cx="0" cy="-5" r="3" fill="#ffffff"/>
+              </g>
+              <text x="220" y="125" font-family="Outfit" font-size="10" font-weight="bold" fill="#0f172a">Office Aruppukottai</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer id="global-footer"></footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const subject = document.getElementById('contact-subject').value.trim();
+      const message = document.getElementById('contact-message').value.trim();
+
+      if(name && email && subject && message) {
+        window.showToast(`Thank you, ${name}! Your query has been sent.`, 'success');
+        document.getElementById('contact-form').reset();
+      } else {
+        window.showToast('Please fill out all fields.', 'error');
+      }
+    });
+  </script>
+</body>
+</html>
